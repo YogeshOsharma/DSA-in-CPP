@@ -11,13 +11,12 @@
  */
 class Solution {
 public:
-    vector<int> solve(TreeNode* root,vector<int>&v)
+    void solve(TreeNode* root,vector<int>&v)
     {
-        if(!root) return v;
+        if(!root) return;
         solve(root->left,v);
         v.push_back(root->val);
         solve(root->right,v);
-        return v;
     }
     bool check(vector<int>v)
     {
@@ -29,8 +28,7 @@ public:
     }
     bool isValidBST(TreeNode* root) {
         vector<int>v;
-        v=solve(root,v);
-        if(check(v)) return true;
-        return false;
+        solve(root,v);
+        return check(v);
     }
 };

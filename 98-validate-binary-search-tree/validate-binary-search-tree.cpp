@@ -23,17 +23,14 @@ public:
     {
         for(int i=1;i<v.size();++i)
         {
-            if(v[i-1]==v[i]) return false;
+            if(v[i-1]>=v[i]) return false;
         }
         return true;
     }
     bool isValidBST(TreeNode* root) {
         vector<int>v;
         v=solve(root,v);
-        if(is_sorted(v.begin(),v.end()))
-        {
-            if(check(v)) return true;
-        }
+        if(check(v)) return true;
         return false;
     }
 };

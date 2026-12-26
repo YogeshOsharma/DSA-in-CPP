@@ -5,7 +5,7 @@ public:
         int m = strs[0].length();
         int j = 0;
         int i = 0;
-        vector<string> res;
+        int count = 0;
         while(m--)
         {
             int x = n;
@@ -17,13 +17,9 @@ public:
             }
             j++;
             i=0;
-            res.push_back(ans);
-        }
-        int count = 0;
-        for(string s : res)
-        {
-            if(!is_sorted(s.begin(),s.end())) count++;
+            if(!is_sorted(ans.begin(),ans.end())) count++;
         }
         return count;
+        
     }
 };

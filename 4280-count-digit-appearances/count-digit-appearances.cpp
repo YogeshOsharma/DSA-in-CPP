@@ -1,16 +1,22 @@
 class Solution {
 public:
+    int solve(int num, int dig)
+    {
+        int ans=0;
+        while(num>0){
+            int d = num%10;
+            num/=10;
+            if(d==dig) ans++;
+        }
+        return ans;
+    }
     int countDigitOccurrences(vector<int>& nums, int digit) {
-       string s = "";
-       for(int x : nums)
-       {
-        s+=to_string(x);
-       } 
-       int count = 0;
-       for(char c : s)
-       {
-        if(c==digit+48) count++;
-       }
-       return count;
+        int ans=0;
+
+        for(auto x:nums){
+            ans+=solve(x,digit);
+        }
+
+        return ans;
     }
 };

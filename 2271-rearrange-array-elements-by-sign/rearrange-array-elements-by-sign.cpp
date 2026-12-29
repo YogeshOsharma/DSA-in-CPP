@@ -1,17 +1,19 @@
 class Solution {
 public:
     vector<int> rearrangeArray(vector<int>& nums) {
-        vector<int> vp , vn , res;
-        for(int x : nums)
-        {
-            if(x>0) vp.push_back(x);
-            else vn.push_back(x);
+        vector<int> ans(nums.size(), 0);
+
+        int pos = 0, neg = 1;
+
+        for (int i = 0; i < nums.size(); i++) {
+            if (nums[i] > 0) {
+                ans[pos] = nums[i];
+                pos += 2;
+            } else {
+                ans[neg] = nums[i];
+                neg += 2;
+            }
         }
-        for(int i=0;i<nums.size()/2;++i)
-        {
-            res.push_back(vp[i]);
-            res.push_back(vn[i]);
-        }
-        return res;
+        return ans;
     }
 };

@@ -8,7 +8,7 @@ public:
             {
                 newNums[i] = (nums[i] + nums[i+1]) % 10;
             }
-            nums=newNums;
+            nums=move(newNums);
         }
         return nums[0];
     }
